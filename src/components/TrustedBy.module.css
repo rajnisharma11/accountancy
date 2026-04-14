@@ -1,0 +1,171 @@
+/* ══════════════════════════════════════
+   TRUSTED BY  –  Social Proof Section
+══════════════════════════════════════ */
+
+.section {
+  background: #ffffff;
+  padding: 120px 0 0;
+  text-align: center;
+  margin: auto;
+  overflow: hidden;
+}
+
+/* ── Heading ── */
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #000000;
+  line-height: 1.1;
+  white-space: nowrap;
+  margin-bottom: 52px;
+}
+
+.redNum {
+  color: #F97316;
+}
+
+/* ── 3×3 Logo grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto 0;
+  padding: 0 40px;
+}
+
+.card {
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.07);
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(249,115,22,.24);
+  border: 1px solid #F97316;
+  border-radius: 20px;
+}
+
+.logo {
+  max-width: 100%;
+  max-height: 100px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ══════════════════════════════════════
+   MARQUEE STRIP
+══════════════════════════════════════ */
+
+.marqueeWrap {
+  position: relative;
+  margin-top: 56px;
+  overflow: hidden;
+  padding: 20px 0;
+  border-top: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  background: #FAFAFA;
+}
+
+/* left & right fade overlays */
+.fadeLeft {
+  position: absolute;
+  inset-y: 0;
+  left: 0;
+  width: 120px;
+  background: linear-gradient(to right, #ffffff, transparent);
+  z-index: 10;
+  pointer-events: none;
+}
+.fadeRight {
+  position: absolute;
+  inset-y: 0;
+  right: 0;
+  width: 120px;
+  background: linear-gradient(to left, #ffffff, transparent);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* scrolling track */
+.marqueeTrack {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* each card in marquee */
+.marqueeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  min-width: 180px;
+  height: 140px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: #ffffff;
+  cursor: default;
+  user-select: none;
+  transition: all .3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.marqueeCard:hover {
+  border-color: rgba(249,115,22,.25);
+  box-shadow: 0 6px 24px rgba(249,115,22,.1);
+  transform: translateY(-2px);
+}
+
+.marqueeImg {
+  max-width: 120px;
+  max-height: 50px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: grayscale(100%) opacity(0.55);
+  transition: filter .3s ease;
+}
+.marqueeCard:hover .marqueeImg {
+  filter: grayscale(0%) opacity(1);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .title   { font-size: 32px; white-space: normal; }
+  .grid    { grid-template-columns: repeat(2, 1fr); padding: 0 24px; }
+  .section { padding: 60px 0 0; }
+}
+@media (max-width: 640px) {
+  .title { font-size: 24px; padding: 0 16px; }
+  .grid  { padding: 0 16px; gap: 10px; }
+}
+@media (max-width: 560px) {
+  .title { font-size: 20px; }
+  .grid  { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card  { padding: 24px 20px; min-height: 110px; }
+}
+@media (max-width: 400px) {
+  .title { font-size: 22px; }
+}

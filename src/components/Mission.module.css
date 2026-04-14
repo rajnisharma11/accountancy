@@ -1,0 +1,70 @@
+.section {
+  padding-bottom: 120px;
+}
+
+.inner {
+  max-width: 1240px;
+}
+
+.card {
+  position: relative;
+  background: #F8FAFC;
+  border-radius: 20px;
+  padding: 56px 64px;
+  box-shadow: 0 4px 24px rgba(11,20,38,.08);
+}
+
+.quoteIcon {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  color: rgba(249,115,22,.1);
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.targetIcon {
+  color: #F97316;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 16px;
+}
+
+.text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  color: #475569;
+  line-height: 1.9;
+  /* max-width: 560px; */
+}
+
+@media (max-width: 900px) {
+  .card    { padding: 48px 40px; }
+  .heading { font-size: 1.45rem; }
+}
+@media (max-width: 640px) {
+  .card    { padding: 40px 24px; }
+  .heading { font-size: 1.3rem; }
+  .text    { font-size: .95rem; }
+}
+@media (max-width: 480px) {
+  .card    { padding: 32px 20px; }
+  .heading { font-size: 1.15rem; }
+  .text    { font-size: .9rem; }
+  .section { padding-bottom: 80px; }
+}

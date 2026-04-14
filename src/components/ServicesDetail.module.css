@@ -1,0 +1,856 @@
+/* ══════════════════════════════════════════
+   SERVICES DETAIL  –  Alternating Layout
+══════════════════════════════════════════ */
+
+.section {
+  background: #fff;
+  padding: 120px 0;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 90px;
+}
+
+/* ── Rows ── */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.row.reverse {
+  direction: rtl;
+}
+.row.reverse > * {
+  direction: ltr;
+}
+
+/* ── Text Column ── */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.serviceTag {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #F97316;
+  margin-bottom: 14px;
+}
+
+.serviceTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: #F97316;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.serviceDesc {
+  font-size: 16px;
+  color: #475569;
+  line-height: 1.85;
+  margin-bottom: 18px;
+  max-width: 440px;
+}
+
+.profileRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 0px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.profileAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 1px solid #E2E8F0;
+}
+
+.profileName {
+  font-size: .88rem;
+  font-weight: 600;
+  color: #2D3048;
+}
+
+.profileRole {
+  font-size: .75rem;
+  color: #94A3B8;
+  margin-top: 1px;
+}
+
+/* ── Visual Column ── */
+.visualCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Visual Card Base ── */
+.visualCard {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(11,20,38,.07);
+}
+
+.vcHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.vcTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #2D3048;
+}
+
+.vcBadge {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #000;
+  background: rgba(249,115,22,.08);
+  border-radius: 100px;
+  padding: 3px 10px;
+}
+
+/* ── Colors ── */
+.green { color: #10b981; font-weight: 700; }
+.red   { color: #EF4444; }
+
+/* ── Accounting P&L ── */
+.plTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 18px;
+  border: 1px solid #F1F5F9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.plRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.plRow:last-child { border-bottom: none; }
+
+.plLabel {
+  font-size: .8rem;
+  color: #64748B;
+}
+
+.plVal {
+  font-size: .85rem;
+  font-weight: 600;
+  color: #2D3048;
+}
+
+.marginBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.marginLabel {
+  font-size: .72rem;
+  color: #64748B;
+  white-space: nowrap;
+}
+
+.barTrack {
+  flex: 1;
+  height: 6px;
+  background: #F1F5F9;
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: #10b981;
+  border-radius: 100px;
+}
+
+.marginPct {
+  font-size: .75rem;
+  font-weight: 700;
+  color: #10b981;
+  white-space: nowrap;
+}
+
+.profileRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 0px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F97316, #FB923C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.avatarName {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #2D3048;
+}
+
+.avatarRole {
+  font-size: .72rem;
+  color: #94A3B8;
+}
+
+/* ── Tax Steps ── */
+.stepsRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.stepDot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #E2E8F0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+  color: #94A3B8;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.stepDot.done {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.stepDot.active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.stepDot.doneLast {
+  background: #0e6606;
+  border-color: #0e6606;
+  color: #fff;
+}
+
+.stepLine {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #E2E8F0;
+  z-index: 0;
+}
+
+.stepLine.doneLine {
+  background: #10b981;
+}
+
+.stepLabel {
+  font-size: .65rem;
+  font-weight: 600;
+  color: #94A3B8;
+  margin-top: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.activeLabel { color: #94A3B8; }
+
+.taxCardTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0e6606;
+  margin-bottom: 4px;
+}
+
+.taxCardSub {
+  font-size: .8rem;
+  color: #475569;
+  margin-bottom: 20px;
+}
+
+.taxMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #F1F5F9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.taxMetaItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.taxMetaItem:last-child { border-bottom: none; }
+
+.taxMetaKey {
+  font-size: .78rem;
+  color: #64748B;
+}
+
+.taxMetaVal {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #2D3048;
+}
+
+.taxMetaVal.active { color: #F97316; }
+
+/* ── Bookkeeping Table ── */
+.expTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: .8rem;
+}
+
+.expTable th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.expTable td {
+  padding: 10px 10px;
+  color: #2D3048;
+  font-weight: 500;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.expTable tr:last-child td { border-bottom: none; }
+
+.totalRow td {
+  background: #10b77f7a;
+  color: #0e6606;
+  font-weight: 700;
+}
+
+/* ── Payroll Grid ── */
+.payrollGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.payMetric {
+  background: #F8FAFC;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid #F1F5F9;
+}
+
+.payVal {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #2D3048;
+  margin-bottom: 2px;
+}
+
+.payLabel {
+  font-size: .75rem;
+  font-weight: 700;
+  color: #2D3048;
+}
+
+.paySub {
+  font-size: .68rem;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+/* ── Saved Banner ── */
+.savedBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16,185,129,.08);
+  border: 1px solid rgba(16,185,129,.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: .78rem;
+  color: #10b981;
+  font-weight: 600;
+}
+
+/* ── CFO Bar Chart ── */
+.chartLegend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.legendRev,
+.legendProfit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.legendRev::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #2D3048;
+  display: block;
+}
+
+.legendProfit::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #10b981;
+  display: block;
+}
+
+.barChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 120px;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 16px;
+  padding-bottom: 0;
+}
+
+.barGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.barPair {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+}
+
+.barRev,
+.barProfit {
+  width: 18px;
+  border-radius: 4px 4px 0 0;
+  transition: height .4s ease;
+}
+
+.barRev    { background: #2D3048; }
+.barProfit { background: #10b981; }
+
+.barLabel {
+  font-size: .72rem;
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.cfoMetaRow {
+  display: flex;
+  gap: 0;
+  border: 1px solid #F1F5F9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cfoMetaItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px;
+  border-right: 1px solid #F1F5F9;
+}
+
+.cfoMetaItem:last-child { border-right: none; }
+
+.cfoMetaVal {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #2D3048;
+}
+
+.cfoMetaKey {
+  font-size: .65rem;
+  color: #94A3B8;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* ── Popup / Modal ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.popup {
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px;
+  max-width: 620px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0,0,0,.18);
+  animation: popIn .25s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)  translateY(0); }
+}
+
+.popupClose {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #64748B;
+  transition: all .2s;
+}
+.popupClose:hover { background: #f1f5f9; color: #000; }
+
+.popupInner {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.popupLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.popupProfileImg {
+  width: 150px;
+  height: 160px;
+  border-radius: 20px;
+  object-fit: contain;
+  border: 2px solid #E2E8F0;
+  margin-bottom: 14px;
+  background: #f8fafc;
+  box-shadow: 0 8px 24px rgba(11,20,38,.1);
+}
+
+.popupName {
+  font-family: 'Poppins', sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+  color: #2D3048;
+  margin-bottom: 4px;
+}
+
+.popupRole {
+  font-size: .75rem;
+  color: #94A3B8;
+}
+
+.popupRight {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.popupSectionLabel {
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #2D3048;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+
+.popupRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+.popupRow:last-child { border-bottom: none; }
+
+.popupRowLabel {
+  font-size: .82rem;
+  color: #475569;
+}
+
+.popupRowVal {
+  font-size: .85rem;
+  font-weight: 700;
+  color: #2D3048;
+}
+
+.popupDivider {
+  height: 1px;
+  background: #E2E8F0;
+  margin: 10px 0;
+}
+
+.popupTotal {
+  font-size: .88rem;
+  font-weight: 800;
+  color: #2D3048;
+}
+
+/* ── Mini Chart ── */
+.miniChartWrap {
+  margin-bottom: 10px;
+}
+
+.miniChartLabel {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.miniBarChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  background: #F8FAFC;
+  border-radius: 8px;
+  padding: 6px 8px 0;
+}
+
+.miniBar {
+  flex: 1;
+  background: #10b77f;
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+}
+
+/* ── KPI Grid ── */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.kpiCard {
+  background: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kpiVal {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #2D3048;
+}
+
+.kpiLabel {
+  font-size: .65rem;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.kpiTrend {
+  font-size: .68rem;
+  font-weight: 700;
+}
+
+.payrollBigNum {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2D3048;
+  margin-bottom: 4px;
+}
+
+.payrollPeriod {
+  font-size: .7rem;
+  color: #94A3B8;
+  margin-bottom: 12px;
+}
+
+.popupTaxTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0e6606;
+  margin-bottom: 6px;
+}
+
+.popupTaxSub {
+  font-size: .85rem;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+.popupStepsRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.red { color: #000 !important; }
+
+/* ── Responsive ── */
+
+/* iPad Pro and below → single-column rows */
+@media (max-width: 1024px) {
+  .row,
+  .row.reverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+    gap: 40px;
+  }
+
+  .rows { gap: 60px; }
+  .serviceTitle { font-size: 1.6rem; }
+}
+
+@media (max-width: 768px) {
+  .section      { padding: 70px 0; }
+  .header       { margin-bottom: 56px; }
+  .serviceTitle { font-size: 1.4rem; }
+  .serviceDesc  { font-size: .93rem; max-width: 100%; }
+}
+
+/* Tablets (≤900px) */
+@media (max-width: 900px) {
+  .popupInner {
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+  }
+
+  .popupProfileImg {
+    width: 120px;
+    height: 130px;
+  }
+}
+
+/* Mobile (≤640px) */
+@media (max-width: 640px) {
+  .section { padding: 70px 0; }
+  .rows { gap: 50px; }
+  .serviceTitle { font-size: 1.4rem; }
+  .visualCard { max-width: 100%; padding: 22px 16px; }
+  .popup { padding: 24px 18px; }
+  .popupInner { grid-template-columns: 1fr; gap: 20px; }
+  .popupLeft { flex-direction: row; align-items: center; text-align: left; gap: 16px; }
+  .popupProfileImg { width: 72px; height: 80px; margin-bottom: 0; }
+
+  /* Table: reduce padding so 3 columns fit on narrow screens */
+  .expTable { font-size: .74rem; }
+  .expTable th { padding: 6px 6px; font-size: .62rem; }
+  .expTable td { padding: 8px 6px; }
+}
+
+/* Small phones (≤400px) */
+@media (max-width: 400px) {
+  .expTable { font-size: .68rem; }
+  .expTable th { padding: 5px 4px; font-size: .58rem; }
+  .expTable td { padding: 7px 4px; }
+}

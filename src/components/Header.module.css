@@ -1,0 +1,182 @@
+/* ── HEADER ─────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid #E8ECF0;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── LOGO ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoImg {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── NAV — pushed to right ── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navLink {
+  font-family: 'Poppins', sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color .2s ease;
+}
+
+/* animated underline on hover */
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #F97316;
+  border-radius: 2px;
+  transition: width .25s ease;
+}
+
+.navLink:hover {
+  color: #F97316;
+}
+.navLink:hover::after {
+  width: 100%;
+}
+
+.navLinkActive {
+  color: #F97316 !important;
+}
+.navLinkActive::after {
+  width: 100% !important;
+}
+
+/* ── Contact Us CTA button ── */
+.navCta {
+  padding: 9px 22px !important;
+  border-radius: 100px;
+  background: #F97316;
+  color: #fff !important;
+  font-size: .82rem !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: background .25s ease, box-shadow .25s ease, transform .25s ease !important;
+  box-shadow: 0 4px 14px rgba(249,115,22,.28);
+}
+.navCta::after { display: none !important; }
+.navCta:hover {
+  background: #EA580C !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(249,115,22,.38) !important;
+}
+.navCtaActive {
+  background: #F97316 !important;
+}
+
+/* ── MOBILE BURGER ── */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #2D3048;
+  border-radius: 2px;
+  transition: transform .25s, opacity .25s;
+}
+
+/* burger → X animation */
+.burgerOpen span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burgerOpen span:nth-child(2) { opacity: 0; }
+.burgerOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── MOBILE MENU ── */
+.mobileMenu {
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border-top: 1px solid #E8ECF0;
+  padding: 12px 24px 24px;
+  gap: 2px;
+}
+
+.mobileLink {
+  font-family: 'Poppins', sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  color: #000;
+  text-decoration: none;
+  padding: 13px 0;
+  border-bottom: 1px solid #F1F5F9;
+  transition: color .2s;
+}
+.mobileLink:last-child { border-bottom: none; }
+.mobileLink:hover { color: #F97316; }
+
+.mobileCta {
+  margin-top: 10px;
+  padding: 13px 0;
+  border-radius: 100px;
+  background: #F97316;
+  color: #fff !important;
+  text-align: center;
+  border-bottom: none !important;
+  box-shadow: 0 4px 14px rgba(249,115,22,.28);
+}
+.mobileCta:hover { color: #fff; background: #EA580C; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .nav  { gap: 18px; }
+  .navCta { padding: 8px 16px !important; font-size: .78rem !important; }
+  .inner { padding: 0 28px; }
+}
+@media (max-width: 868px) {
+  .nav        { display: none; }
+  .burger     { display: flex; }
+  .inner      { padding: 0 24px; }
+  .mobileMenu { display: flex; }
+}
+@media (max-width: 480px) {
+  .inner      { padding: 0 16px; }
+  .logoImg    { height: 38px; }
+  .mobileMenu { padding: 10px 16px 20px; }
+}

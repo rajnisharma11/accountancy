@@ -1,0 +1,154 @@
+.section {
+  background: #F1F5F9;
+  padding: 120px 0 120px;
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 56px;
+}
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 36px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 28px rgba(11,20,38,.05);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .4s ease, box-shadow .4s ease, background .4s ease, border-color .4s ease;
+}
+
+/* red top accent bar */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #F97316, #FB923C);
+  border-radius: 24px 24px 0 0;
+  transition: height .4s ease;
+}
+
+/* glow on hover */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at 30% 30%, rgba(249,115,22,.18), transparent 70%);
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 70px rgba(11,20,38,.2);
+  background: #2D3048;
+  border-color: #2D3048;
+}
+
+.card:hover::before { height: 6px; }
+.card:hover::after  { opacity: 1; }
+
+/* ── Icon ── */
+.iconWrap {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  background: rgba(249,115,22,.1);
+  color: #F97316;
+  transition: background .4s ease, transform .4s ease, color .4s ease;
+}
+
+.card:hover .iconWrap {
+  background: #F97316;
+  color: #fff;
+  transform: scale(1.08);
+}
+
+/* ── Text ── */
+.cardTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 12px;
+  transition: color .4s ease;
+}
+
+.card:hover .cardTitle { color: #fff; }
+
+.cardDesc {
+  font-size: .875rem;
+  color: #475569;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  transition: color .4s ease;
+}
+
+.card:hover .cardDesc { color: #94A3B8; }
+
+/* ── Points ── */
+.points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #334155;
+  transition: color .4s ease;
+}
+
+.card:hover .point { color: #fff; }
+
+.check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(249,115,22,.1);
+  color: #F97316;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .4s ease, color .4s ease;
+}
+
+.card:hover .check {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .grid    { grid-template-columns: 1fr; }
+  .section { padding: 70px 0; }
+}
+@media (max-width: 640px) {
+  .section { padding: 60px 0; }
+  .card    { padding: 28px 22px; }
+}
+@media (max-width: 480px) {
+  .section { padding: 48px 0; }
+  .card    { padding: 24px 18px; }
+}

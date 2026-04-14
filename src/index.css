@@ -1,0 +1,44 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy:        #2D3048;
+  --navy-mid:    #3D4060;
+  --navy-light:  #4D5080;
+  --blue:        #F97316;
+  --blue-light:  #FB923C;
+  --emerald:     #10B981;
+  --slate:       #64748B;
+  --slate-light: #94A3B8;
+  --border:      #E2E8F0;
+  --bg:          #F8FAFC;
+  --white:       #FFFFFF;
+  --text:        #0F172A;
+  --text-muted:  #475569;
+  --amber:       #F59E0B;
+  --red:         #EF4444;
+  --purple:      #8B5CF6;
+}
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-width: 320px;
+}
+
+#root {
+  width: 100%;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }

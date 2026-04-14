@@ -1,0 +1,192 @@
+.section {
+  background: #F1F5F9;
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.bgGlow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 40%, rgba(249,115,22,.05), transparent 60%);
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.heading { text-transform: uppercase; }
+
+.headingBar {
+  margin: 20px auto 0;
+  height: 4px;
+  width: 64px;
+  border-radius: 100px;
+  background: #F97316;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Card ── */
+.card {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(11,20,38,.13);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .4s ease, transform .4s ease;
+}
+
+.card:hover {
+  box-shadow: 0 20px 56px rgba(11,20,38,.22);
+  transform: translateY(-4px);
+}
+
+/* ── Image ── */
+.imgWrap {
+  position: relative;
+  aspect-ratio: 3 / 2.8;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+
+.card:hover .img {
+  transform: scale(1.06);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15,17,35,.6) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* Quote badge */
+.quoteBadge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: background .3s, transform .3s;
+}
+
+.card:hover .quoteBadge {
+  background: rgba(249,115,22,.85);
+  transform: scale(1.1) rotate(-6deg);
+}
+
+/* ── Content panel ── */
+.content {
+  background: #1e2038;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Quote — collapsed: 1 line */
+.quote {
+  font-size: .84rem;
+  color: rgba(255,255,255,.88);
+  line-height: 1.7;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Quote — expanded: full text */
+.quoteFull {
+  font-size: .84rem;
+  color: rgba(255,255,255,.92);
+  line-height: 1.7;
+  margin: 0 0 6px;
+}
+
+/* Read more / less */
+.readMoreBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 0 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  color: #F97316;
+  cursor: pointer;
+  text-align: left;
+  transition: color .2s;
+}
+.readMoreBtn:hover { color: #FB923C; }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,.12);
+  margin-bottom: 12px;
+}
+
+/* Name & Role */
+.name {
+  font-size: .88rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .03em;
+  margin: 0 0 3px;
+}
+
+.role {
+  font-size: .75rem;
+  color: rgba(255,255,255,.55);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 70px 0; }
+  .header  { margin-bottom: 48px; }
+}
+
+@media (max-width: 600px) {
+  .grid    { grid-template-columns: 1fr; }
+  .section { padding: 60px 0; }
+  .header  { margin-bottom: 36px; }
+}

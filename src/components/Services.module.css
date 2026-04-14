@@ -1,0 +1,233 @@
+/* ══════════════════════════════════════════
+   SERVICES  –  Premium Fintech Style
+══════════════════════════════════════════ */
+
+.section {
+  background: #fff;
+  padding: 120px 0 0;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.header {
+  max-width: 700px;
+  margin-bottom: 72px;
+}
+
+.heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #000;
+  margin-bottom: 20px;
+  letter-spacing: .01em;
+}
+
+.headingAccent {
+  color: #F97316;
+}
+
+.sub {
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.75;
+  max-width: 560px;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── Service Card ── */
+.card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 36px 32px;
+  position: relative;
+  transition: all .3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: #F97316;
+  border-radius: 0 0 20px 20px;
+  transform: scaleX(0);
+  transition: transform .3s ease;
+  transform-origin: left;
+}
+
+.card:hover {
+  border-color: rgba(249,115,22,.2);
+  box-shadow: 0 16px 48px rgba(249,115,22,.08);
+  transform: translateY(-4px);
+}
+
+.card:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── Card Top Row ── */
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.iconBox {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #fff7ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F97316;
+  flex-shrink: 0;
+}
+
+.num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #f0f0f0;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── Card Content ── */
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+}
+
+.desc {
+  font-size: .88rem;
+  color: #64748B;
+  line-height: 1.78;
+  flex: 1;
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: #F97316;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  transition: gap .25s ease;
+  cursor: pointer;
+}
+
+.card:hover .readMore {
+  gap: 10px;
+}
+
+/* ── CTA Card ── */
+.ctaCard {
+  background: #2D3048;
+  border-radius: 20px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  transition: transform .3s ease;
+}
+
+.ctaCard:hover {
+  transform: translateY(-4px);
+}
+
+.ctaIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(249,115,22,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F97316;
+  margin-bottom: 22px;
+  flex-shrink: 0;
+}
+
+.ctaTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.ctaDesc {
+  font-size: .88rem;
+  color: rgba(255,255,255,.55);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 26px;
+  background: #F97316;
+  color: #fff;
+  border-radius: 100px;
+  font-family: 'Poppins', sans-serif;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  transition: all .25s ease;
+}
+
+.ctaBtn:hover {
+  background: #EA580C;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(249,115,22,.35);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .heading { font-size: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 80px 0 0; }
+  .heading { font-size: 1.8rem; }
+  .header  { margin-bottom: 48px; }
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .section { padding: 60px 0 0; }
+  .heading { font-size: 1.5rem; }
+  .header  { margin-bottom: 36px; }
+  .card    { padding: 28px 24px; }
+  .ctaCard { padding: 28px 24px; }
+}
